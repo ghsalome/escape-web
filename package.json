@@ -1,0 +1,25 @@
+{
+    "name": "deep-dive-2526-p4-jackson-4",
+    "version": "1.0.0",
+    "description": "om het het database straten moer je docker open hebben en\r `docker compose up -d` doen in de terminal doen\r om het te stopen moet je in de terminal\r `docker compose down`",
+    "homepage": "https://github.com/NP-BIT-Dev/deep-dive-2526-p4-jackson-4#readme",
+    "bugs": {
+        "url": "https://github.com/NP-BIT-Dev/deep-dive-2526-p4-jackson-4/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/NP-BIT-Dev/deep-dive-2526-p4-jackson-4.git"
+    },
+    "license": "ISC",
+    "author": "",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "dev": "npx @tailwindcss/cli -i input.css -o ./app/style.css --watch"
+    },
+    "dependencies": {
+        "@tailwindcss/cli": "^4.2.4",
+        "tailwindcss": "^4.2.4"
+    },
+    "devDependencies": {}
+}

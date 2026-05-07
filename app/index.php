@@ -10,11 +10,14 @@ $query = $pdo->query("SELECT * FROM teams")
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
     <title>Escape room - Noorderpoort</title>
 </head>
 
 <body>
-
+    <h1 class="text-3xl font-bold underline">
+        Hello world!
+    </h1>
     <form action="formHandling.php" method="post">
         <input type="text" name="team_name" id="team" placeholder="Team name..." required>
         <input type="text" name="player_one" id="player_one" placeholder="Player 1" required>
