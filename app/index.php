@@ -1,5 +1,5 @@
 <?php
-include_once 'db.conn.php';
+include_once 'db/db.conn.php';
 
 $query = $pdo->query("SELECT * FROM teams")
 ?>
@@ -15,7 +15,7 @@ $query = $pdo->query("SELECT * FROM teams")
 
 <body>
 
-    <form action="§formHandling.php" method="post">
+    <form action="formHandling.php" method="post">
         <input type="text" name="team_name" id="team" placeholder="Team name..." required>
         <input type="text" name="player_one" id="player_one" placeholder="Player 1" required>
         <input type="text" name="player_two" id="player_two" placeholder="Player 2 (not required)">

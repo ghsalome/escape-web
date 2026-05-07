@@ -1,9 +1,9 @@
 <?php
 
-$host = '127.0.0.1';
+$host = 'mysql';
 $db   = 'escape_room';
-$user = 'bit_academy';
-$pass = 'bit_academy';
+$user = 'root';
+$pass = 'root123';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -18,7 +18,6 @@ try {
 
     $stmt = $pdo->query("SELECT @@version");
     $version = $stmt->fetchColumn();
-
 } catch (PDOException $err) {
     error_log("Database connection problem: " . $err->getMessage());
     echo "Database connection problem. Please try again later.";
