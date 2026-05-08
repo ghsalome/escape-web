@@ -15,8 +15,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         $stmt->execute();
 
+        $teamId = $pdo->lastInsertId();
 
-        header("Location: index.php");
+        $stmt2 = $pdo->prepare("INSERT INTO sessions (team_id) VALUES (:team_id)");
+        $stmt2->bindParam(':team_id', $teamId);
+        $stmt2->execute();
+
+        $sessionId = $pdo->lastInsertId();
+
+        header("Location: timer.php?session_id=" . $sessionId);
         exit();
     } catch (PDOException $e) {
         echo "Error updating series: " . $e->getMessage();
