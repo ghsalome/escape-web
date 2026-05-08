@@ -1,7 +1,7 @@
 <?php
 include_once 'db/db.conn.php';
 
-$query = $pdo->query("SELECT t.*, s.duration_sec FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC");
+$query = $pdo->query("SELECT t.*, s.duration_sec, ROW_NUMBER() OVER (ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC) as position FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC");
 ?>
 
 <!DOCTYPE html>
@@ -28,6 +28,7 @@ $query = $pdo->query("SELECT t.*, s.duration_sec FROM teams t JOIN sessions s ON
     <table border="1" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
+                <th>Placement</th>
                 <th>Team</th>
                 <th>Duration</th>
             </tr>
@@ -35,6 +36,7 @@ $query = $pdo->query("SELECT t.*, s.duration_sec FROM teams t JOIN sessions s ON
         <tbody>
             <?php while ($team = $query->fetch(PDO::FETCH_ASSOC)) : ?>
                 <tr>
+                    <td>#<?= $team['position'] ?></td>
                     <td>
                         <details>
                             <summary><?= $team['team_name'] ?></summary>
