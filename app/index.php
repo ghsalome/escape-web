@@ -15,9 +15,6 @@ $query = $pdo->query("SELECT * FROM teams")
 </head>
 
 <body>
-    <h1 class="text-3xl font-bold underline">
-        Hello world!
-    </h1>
     <form action="formHandling.php" method="post">
         <input type="text" name="team_name" id="team" placeholder="Team name..." required>
         <input type="text" name="player_one" id="player_one" placeholder="Player 1" required>
@@ -26,8 +23,6 @@ $query = $pdo->query("SELECT * FROM teams")
         <input type="text" name="player_four" id="player_four" placeholder="Player 4 (not required)">
         <button type="submit">Submit</button>
     </form>
-
-
     <?php while ($teams = $query->fetch(PDO::FETCH_ASSOC)) : ?>
         Team name: <?= $teams['team_name'] ?> <br>
         Player 1: <?= $teams['player_one'] ?> <br> <br>

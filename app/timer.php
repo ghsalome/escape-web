@@ -18,6 +18,7 @@ $session = $stmt->fetch(PDO::FETCH_ASSOC);
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $enteredCode = $_POST['code'];
     $correctCode = 'ESCAPE123';
+    $elapsedTime = isset($_POST['elapsed_time']) ? intval($_POST['elapsed_time']) : 0;
 
     $isCorrect = ($enteredCode === $correctCode);
 
@@ -31,11 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($isCorrect) {
         $stmt3 = $pdo->prepare("UPDATE sessions SET
         finished_at = NOW(),
-        duration_sec = TIMESTAMPDIFF(SECOND, started_at, NOW()),
+        duration_sec = :duration,
         completed = TRUE
         WHERE id = :session_id");
 
         $stmt3->bindParam(':session_id', $sessionId);
+        $stmt3->bindParam(':duration', $elapsedTime, PDO::PARAM_INT);
         $stmt3->execute();
 
         header("Location: result.php?session_id=" . $sessionId);
