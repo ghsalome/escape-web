@@ -9,7 +9,7 @@ function formatTime(seconds) {
 }
 
 function startTimer() {
-    const timerDisplay = document.querySelector("div");
+    const timerDisplay = document.getElementById("timer");
 
     timerInterval = setInterval(() => {
         elapsedSeconds++;
