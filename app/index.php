@@ -1,7 +1,7 @@
 <?php
 include_once 'db/db.conn.php';
 
-$query = $pdo->query("SELECT t.*, s.duration_sec FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY s.duration_sec ASC");
+$query = $pdo->query("SELECT t.*, s.duration_sec FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC");
 ?>
 
 <!DOCTYPE html>
