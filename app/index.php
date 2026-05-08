@@ -1,7 +1,7 @@
 <?php
 include_once 'db/db.conn.php';
 
-$query = $pdo->query("SELECT * FROM teams")
+$query = $pdo->query("SELECT t.*, s.duration_sec FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY s.duration_sec ASC");
 ?>
 
 <!DOCTYPE html>
@@ -23,19 +23,40 @@ $query = $pdo->query("SELECT * FROM teams")
         <input type="text" name="player_four" id="player_four" placeholder="Player 4 (not required)">
         <button type="submit">Submit</button>
     </form>
-    <?php while ($teams = $query->fetch(PDO::FETCH_ASSOC)) : ?>
-        Team name: <?= $teams['team_name'] ?> <br>
-        Player 1: <?= $teams['player_one'] ?> <br> <br>
-        <?php if (!empty($teams['player_two'])): ?>
-            Player 2: <?= $teams['player_two'] ?> <br>
-        <?php endif ?>
-        <?php if (!empty($teams['player_three'])): ?>
-            Player 3: <?= $teams['player_three'] ?> <br>
-        <?php endif ?>
-        <?php if (!empty($teams['player_four'])): ?>
-            Player 4: <?= $teams['player_four'] ?> <br>
-        <?php endif ?>
-    <?php endwhile ?>
+
+    <h2>Leaderboard</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Team</th>
+                <th>Duration</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php while ($team = $query->fetch(PDO::FETCH_ASSOC)) : ?>
+                <tr>
+                    <td>
+                        <details>
+                            <summary><?= $team['team_name'] ?></summary>
+                            <ul>
+                                <li>Player 1: <?= $team['player_one'] ?></li>
+                                <?php if (!empty($team['player_two'])): ?>
+                                    <li>Player 2: <?= $team['player_two'] ?></li>
+                                <?php endif ?>
+                                <?php if (!empty($team['player_three'])): ?>
+                                    <li>Player 3: <?= $team['player_three'] ?></li>
+                                <?php endif ?>
+                                <?php if (!empty($team['player_four'])): ?>
+                                    <li>Player 4: <?= $team['player_four'] ?></li>
+                                <?php endif ?>
+                            </ul>
+                        </details>
+                    </td>
+                    <td><?= $team['duration_sec'] ?>s</td>
+                </tr>
+            <?php endwhile ?>
+        </tbody>
+    </table>
 </body>
 
 </html>
