@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         $sessionId = $pdo->lastInsertId();
 
-        header("Location: timer.php?session_id=" . $sessionId);
+        header("Location: konva.php?session_id=" . $sessionId);
         exit();
     } catch (PDOException $e) {
         echo "Error updating series: " . $e->getMessage();
