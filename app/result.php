@@ -29,6 +29,8 @@ $session = $stmt->fetch(PDO::FETCH_ASSOC);
 <body>
     <h1>Congrats you made it!</h1>
     <h2>U got it in <?= $session['duration_sec'] ?> Seconds!</h2>
+
+    <a href="/index.php">Make new team</a>
 </body>
 
 </html>
