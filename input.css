@@ -1,1 +1,619 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap");
+body {
+    font-family: "Space Mono", monospace;
+}
+
+h1 {
+    font-family: "Syne", sans-serif;
+}
+
+.scanline {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+    );
+}
+
+/* Word chips */
+.word-chip {
+    cursor: grab;
+    user-select: none;
+    transition: all 0.15s;
+}
+
+.word-chip:hover {
+    transform: translateY(-2px);
+    border-color: #16754d;
+    background: #1f2535;
+}
+
+.word-chip.dragging {
+    opacity: 0.25;
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.word-chip.used {
+    opacity: 0.3;
+    cursor: default;
+    border-style: dashed;
+    pointer-events: none;
+}
+
+/* Blank slots */
+.blank-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 32px;
+    border-bottom: 2px dashed #2a2f3d;
+    padding: 0 10px;
+    border-radius: 4px;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "Space Mono", monospace;
+    position: relative;
+    background: #1a1f2e;
+    margin: 0 4px;
+    color: #64748b;
+}
+
+.blank-slot.drag-over {
+    border-color: #2be295;
+    border-style: solid;
+    background: rgba(43, 226, 149, 0.06);
+    color: #2be295;
+}
+
+.blank-slot.correct {
+    border-color: #16754d;
+    border-style: solid;
+    border-bottom-width: 2px;
+    background: rgba(22, 117, 77, 0.1);
+    color: #2be295;
+}
+
+.blank-slot.wrong {
+    border-color: #ef4444;
+    border-style: solid;
+    animation: shake 0.4s ease;
+}
+
+.blank-slot.empty::before {
+    content: "_ _ _";
+    color: #2a2f3d;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Sentence cards */
+.sentence-card {
+    background: #1a1f2e;
+    border: 1px solid #2a2f3d;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 2.2;
+    color: #f1f5f9;
+    transition: border-color 0.15s;
+}
+
+.sentence-card.all-correct {
+    border-color: #16754d;
+    background: rgba(22, 117, 77, 0.06);
+}
+
+/* Progress fill */
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #16754d, #2be295);
+    transition: width 0.4s ease;
+}
+
+/* Celebrate */
+.celebrate {
+    display: none;
+}
+
+.celebrate.show {
+    display: flex;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green-light: #2be295;
+    --green-dark: #16754d;
+    --bg: #0f1117;
+    --bg-card: #1a1f2e;
+    --bg-hover: #1f2535;
+    --border: #2a2f3d;
+    --text: #f1f5f9;
+    --text-muted: #64748b;
+}
+
+body {
+    font-family: "Space Mono", monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+h1 {
+    font-family: "Syne", sans-serif;
+}
+
+/* ── Scanline ── */
+.scanline {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* ── Layout helpers ── */
+.max-w-5xl {
+    max-width: 64rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.pt-10 {
+    padding-top: 2.5rem;
+}
+
+.pb-6 {
+    padding-bottom: 1.5rem;
+}
+
+.pb-16 {
+    padding-bottom: 4rem;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-5 {
+    margin-bottom: 1.25rem;
+}
+
+.mt-6 {
+    margin-top: 1.5rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.items-start {
+    align-items: flex-start;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-3 {
+    gap: 0.75rem;
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+.gap-6 {
+    gap: 1.5rem;
+}
+
+.w-48 {
+    width: 12rem;
+}
+
+.grid {
+    display: grid;
+}
+
+.grid-cols-1 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .md\:grid-cols-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.space-y-3 > * + * {
+    margin-top: 0.75rem;
+}
+
+.space-y-10 > * + * {
+    margin-top: 2.5rem;
+}
+
+.text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+}
+
+.text-4xl {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+}
+
+.font-extrabold {
+    font-weight: 800;
+}
+
+.tracking-tight {
+    letter-spacing: -0.025em;
+}
+
+/* ── Typography ── */
+.glow-green {
+    color: var(--green-light);
+}
+
+.glow-cyan {
+    color: var(--green-dark);
+}
+
+.terminal-tag {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-light);
+}
+
+.text-muted-subtle {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.text-muted-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+}
+
+.text-score {
+    color: var(--green-light);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.riddle-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* ── Divider ── */
+.section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    align-self: center;
+}
+
+/* ── Theme badges ── */
+.theme-badge {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid;
+    font-family: "Space Mono", monospace;
+    white-space: nowrap;
+}
+
+.theme-badge-green {
+    color: var(--green-light);
+    border-color: var(--green-dark);
+    background: rgba(43, 226, 149, 0.08);
+}
+
+.theme-badge-cyan {
+    color: var(--green-light);
+    border-color: var(--green-dark);
+    background: rgba(22, 117, 77, 0.12);
+}
+
+.theme-badge-amber {
+    color: #f59e0b;
+    border-color: #78350f;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+/* ── Riddle cards ── */
+.riddle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 40px 14px 16px;
+    cursor: grab;
+    position: relative;
+    user-select: none;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+    transition:
+        border-color 0.15s,
+        background 0.15s,
+        transform 0.15s;
+}
+
+.riddle-card::before {
+    content: "⠿";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.riddle-card:hover {
+    border-color: var(--green-dark);
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+}
+
+.riddle-card.dragging {
+    opacity: 0.3;
+    cursor: grabbing;
+}
+
+.riddle-card.matched {
+    opacity: 0.35;
+    cursor: default;
+    border-style: dashed;
+}
+
+.riddle-card.matched::before {
+    display: none;
+}
+
+/* ── Drop zones ── */
+.drop-zone {
+    background: var(--bg-card);
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 12px 42px 12px 14px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition:
+        border-color 0.15s,
+        background 0.15s;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--green-light);
+    background: rgba(43, 226, 149, 0.05);
+}
+
+.drop-zone.correct {
+    border-style: solid;
+    border-color: var(--green-dark);
+    background: rgba(22, 117, 77, 0.1);
+}
+
+.drop-zone.wrong {
+    border-color: #ef4444;
+    animation: shake 0.4s ease;
+}
+
+.answer-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.drop-zone.correct .answer-label {
+    color: var(--green-light);
+}
+
+.placed-riddle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+    font-style: italic;
+    display: none;
+}
+
+.check-mark {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--green-light);
+    font-size: 16px;
+    font-weight: 700;
+    display: none;
+}
+
+.drop-zone.correct .check-mark {
+    display: block;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+    height: 4px;
+    background: var(--bg-hover);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+/* ── Reset button ── */
+.reset-btn {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition:
+        border-color 0.15s,
+        color 0.15s;
+}
+
+.reset-btn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+/* ── Celebrate overlay ── */
+.celebrate {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+}
+
+.celebrate.show {
+    display: flex;
+}
+
+.confetti-emoji {
+    font-size: 64px;
+    animation: popIn 0.5s ease;
+}
+
+.celebrate-text {
+    color: var(--text-muted);
+    font-family: "Space Mono", monospace;
+    margin-top: 12px;
+    font-size: 13px;
+    max-width: 360px;
+    line-height: 1.7;
+}
+
+.celebrate .reset-btn {
+    margin-top: 2rem;
+    font-size: 14px;
+    padding: 10px 28px;
+}
+
+/* ── Animations ── */
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.pop-in {
+    animation: popIn 0.3s ease forwards;
+}

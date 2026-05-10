@@ -58,7 +58,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body
     class="bg-black min-h-screen flex flex-col items-center justify-center overflow-hidden gap-y-15 font-['JetBrains_Mono',monospace]">
-    <div style="color: white;"><h1> Team name: <?= $session['team_name'] ?></h1></div>
+    <div style="color: white;">
+        <h1> Team name: <?= $session['team_name'] ?></h1>
+    </div>
     <div class="text-4xl text-white text-center">
         <h1>jouw teamtijd</h1>
         <span id="timer">12:52:20</span>
