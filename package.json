@@ -15,7 +15,7 @@
     "type": "commonjs",
     "main": "index.js",
     "scripts": {
-        "dev": "npx @tailwindcss/cli -i input.css -o ./app/style.css --watch"
+        "dev": "npx @tailwindcss/cli -i ./app/input.css -o ./app/style.css --watch"
     },
     "dependencies": {
         "@tailwindcss/cli": "^4.2.4",

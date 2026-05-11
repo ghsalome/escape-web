@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Escape Room — Vul de Zin Aan</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../input.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap"
         rel="stylesheet" />
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="input.css">
+    <title>Escape Room — Vul de Zin Aan</title>
 </head>
 
 <body class="bg-[#0f1117] text-slate-100 min-h-screen">
@@ -225,7 +225,7 @@
             onclick="resetGame(); document.getElementById('celebrate').classList.remove('show')">↺ Speel opnieuw</button>
     </div>
 
-    <script src="zinnen.js"></script>
+    <script src="zinne.js"></script>
 </body>
 
 </html>

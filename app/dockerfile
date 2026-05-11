@@ -2,10 +2,44 @@ FROM php:8.3-apache
 
 RUN docker-php-ext-install pdo pdo_mysql
 
+# Enable modules
+RUN a2enmod rewrite
+
+# Set Apache DocumentRoot to /var/www/html/app
+RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/app|g' /etc/apache2/sites-available/000-default.conf
+
+# Update Directory directive
+RUN sed -i '/<Directory \/var\/www\/html>/,/<\/Directory>/c\
+<Directory /var/www/html/app>\
+    Options Indexes FollowSymLinks\
+    AllowOverride All\
+    Require all granted\
+</Directory>' /etc/apache2/apache2.conf
+
+# Install Node.js and npm
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y nodejs
+
 WORKDIR /var/www/html
 
-# Install npm dependencies and build Tailwind CSS
-# RUN npm install && npm run dev
+# Copy package files
+COPY package.json package-lock.json* ./
+
+# Install npm dependencies
+RUN npm install
+
+# Copy source files for Tailwind build
+COPY input.css .
+COPY tailwind.config.js .
+COPY app ./app
+COPY db ./db
+
+# Build Tailwind CSS
+RUN npx @tailwindcss/cli -i input.css -o ./app/style.css
+
+# Fix permissions
+RUN chown -R www-data:www-data /var/www/html/app && \
+    chmod -R 755 /var/www/html/app
 
 EXPOSE 80
 CMD ["apache2-foreground"]
