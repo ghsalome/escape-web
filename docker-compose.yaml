@@ -6,10 +6,10 @@ services:
       dockerfile: app/dockerfile
     container_name: app
     volumes:
-      - ./app:/var/www/html
-      - ./db:/var/www/html/db
+      - ./app:/var/www/html/app
+      - ./db:/var/www/html/app/db
     ports:
-      - "8080:80"
+      - "8546:80"
     depends_on:
       - mysql
     networks:

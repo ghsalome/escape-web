@@ -805,7 +805,6 @@
     }
   }
 }
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap");
 body {
   font-family: "Space Mono", monospace;
 }
@@ -952,6 +951,18 @@ h1 {
 .px-6 {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
+}
+.px-3 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-4 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.py-2 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
 }
 .pt-10 {
   padding-top: 2.5rem;

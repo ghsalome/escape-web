@@ -4,7 +4,7 @@ om het te stopen moet je in de terminal
 `docker compose down`
 
 op localhost:7000 voor phpmyadmin
-en voor het app ga naar localhost:8080
+en voor het app ga naar `localhost:8546`
 
 voor tailwind npm run dev
 
