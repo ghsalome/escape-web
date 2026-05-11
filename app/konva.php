@@ -127,6 +127,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="submit" value="submit" class="bg-[#2BE295] rounded-sm" />
         </form>
     </div>
+    <script>
+        const sessionId = <?= $sessionId ?>;
+    </script>
     <script src="script.js"></script>
 </body>
 

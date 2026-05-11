@@ -1,12 +1,13 @@
 <?php
+session_start();
 include_once 'db/db.conn.php';
 
-if (!isset($_GET['session_id'])) {
+if (!isset($_SESSION['session_id'])) {
     header("Location: index.php");
     exit();
 }
 
-$sessionId = $_GET['session_id'];
+$sessionId = $_SESSION['session_id'];
 
 
 $stmt = $pdo->prepare("SELECT s.started_at, s.team_id, t.team_name FROM sessions s JOIN teams t ON s.team_id = t.id WHERE s.id = :session_id");
@@ -14,11 +15,6 @@ $stmt->bindParam(':session_id', $sessionId);
 $stmt->execute();
 
 $session = $stmt->fetch(PDO::FETCH_ASSOC);
-
-if (!$session) {
-    header("Location: index.php");
-    exit();
-}
 ?>
 <!doctype html>
 <html lang="nl">

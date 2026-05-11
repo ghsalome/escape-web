@@ -16,11 +16,6 @@ $stmt->execute();
 
 $session = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$session) {
-    header("Location: index.php");
-    exit();
-}
-
 $stmt2 = $pdo->prepare("SELECT COUNT(*) + 1 as position FROM sessions WHERE duration_sec < :duration AND duration_sec IS NOT NULL");
 $stmt2->bindParam(':duration', $session['duration_sec']);
 $stmt2->execute();
