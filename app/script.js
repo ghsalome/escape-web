@@ -45,11 +45,10 @@ function clearTimer() {
 // Start timer when page loads
 document.addEventListener("DOMContentLoaded", function () {
     // Get session ID from URL
-    const urlParams = new URLSearchParams(window.location.search);
-    currentSessionId = urlParams.get("session_id");
+    currentSessionId = typeof sessionId !== "undefined" ? sessionId : null;
 
     if (!currentSessionId) {
-        console.warn("No session_id found in URL");
+        console.warn("No session_id found");
         return;
     }
 

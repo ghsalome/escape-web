@@ -1,12 +1,13 @@
 <?php
+session_start();
 include_once 'db/db.conn.php';
 
-if (!isset($_GET['session_id'])) {
+if (!isset($_SESSION['session_id'])) {
     header("Location: index.php");
     exit();
 }
 
-$sessionId = $_GET['session_id'];
+$sessionId = $_SESSION['session_id'];
 
 
 $stmt = $pdo->prepare("SELECT s.started_at, s.team_id, t.team_name FROM sessions s JOIN teams t ON s.team_id = t.id WHERE s.id = :session_id");
@@ -14,6 +15,11 @@ $stmt->bindParam(':session_id', $sessionId);
 $stmt->execute();
 
 $session = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$session) {
+    header("Location: index.php");
+    exit();
+}
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $enteredCode = $_POST['code'];
@@ -67,21 +73,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <span id="timer">12:52:20</span>
     </div>
     <div class="flex items-center">
-        <button class="flex flex-col items-center gap-3 z-10">
+        <a href="./riddles.php" class="flex flex-col items-center gap-3 z-10">
             <div
                 class="w-20 h-20 rounded-2xl bg-[#16754D] flex items-center justify-center shadow-lg shadow-[#2BE295]/30 hover:scale-105 transition">
                 <img src="img/icons/check.svg" class="w-9 h-9" alt="" />
             </div>
             <span class="text-white text-sm font-semibold"> PHP Beginner </span>
-        </button>
+        </a>
         <div class="w-24 h-1 bg-[#2BE295] mx-4 rounded-full"></div>
-        <button class="flex flex-col items-center gap-3 z-10">
+        <a href="./zinnen.php" class="flex flex-col items-center gap-3 z-10">
             <div
                 class="w-20 h-20 rounded-2xl bg-[#16754D] flex items-center justify-center shadow-lg shadow-[#2BE295]/30 hover:scale-105 transition">
                 <img src="img/icons/check.svg" class="w-9 h-9" alt="" />
             </div>
             <span class="text-white text-sm font-semibold"> PHP Novice </span>
-        </button>
+        </a>
         <div class="w-24 h-1 bg-[#2BE295] mx-4 rounded-full"></div>
         <button class="flex flex-col items-center gap-3 z-10">
             <div
@@ -122,6 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="submit" value="submit" class="bg-[#2BE295] rounded-sm" />
         </form>
     </div>
+    <script>
+        const sessionId = <?= $sessionId ?>;
+    </script>
     <script src="script.js"></script>
 </body>
 

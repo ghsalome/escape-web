@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once 'db/db.conn.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -19,8 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmt2->execute();
 
         $sessionId = $pdo->lastInsertId();
+        $_SESSION['session_id'] = $sessionId;
 
-        header("Location: konva.php?session_id=" . $sessionId);
+        header("Location: konva.php");
         exit();
     } catch (PDOException $e) {
         echo "Error updating series: " . $e->getMessage();

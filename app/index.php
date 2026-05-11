@@ -1,5 +1,9 @@
-<?php include_once 'db/db.conn.php';
-$query = $pdo->query("SELECT t.*, s.duration_sec, ROW_NUMBER() OVER (ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC) as position FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC"); ?>
+<?php
+session_start();
+include_once 'db/db.conn.php';
+
+$query = $pdo->query("SELECT t.*, s.duration_sec, ROW_NUMBER() OVER (ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC) as position FROM teams t JOIN sessions s ON t.id = s.team_id ORDER BY ISNULL(s.duration_sec) ASC, s.duration_sec ASC");
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -148,6 +152,12 @@ $query = $pdo->query("SELECT t.*, s.duration_sec, ROW_NUMBER() OVER (ORDER BY IS
                                     </details>
 
                                 </td>
+
+                                <?php if (!$team['duration_sec']): ?>
+                                    <td class="p-4 text-[#595f5c] font-extralight">
+                                        null
+                                    </td>
+                                <?php endif ?>
 
                                 <td class="p-4 text-[#2BE295] font-bold">
                                     <?= $team['duration_sec'] ?>s
