@@ -15,6 +15,11 @@ $stmt->execute();
 
 $session = $stmt->fetch(PDO::FETCH_ASSOC);
 
+if (!$session) {
+    header("Location: index.php");
+    exit();
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $enteredCode = $_POST['code'];
     $correctCode = 'ESCAPE123';

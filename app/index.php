@@ -150,6 +150,12 @@ $query = $pdo->query("SELECT t.*, s.duration_sec, ROW_NUMBER() OVER (ORDER BY IS
 
                                 </td>
 
+                                <?php if ($team['duration_sec'] == null): ?>
+                                    <td class="p-4 text-[#595f5c] font-extralight">
+                                        null
+                                    </td>
+                                <?php endif ?>
+
                                 <td class="p-4 text-[#2BE295] font-bold">
                                     <?= $team['duration_sec'] ?>s
                                 </td>
