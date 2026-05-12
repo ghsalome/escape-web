@@ -15,6 +15,11 @@ $stmt->bindParam(':session_id', $sessionId);
 $stmt->execute();
 
 $session = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$session) {
+    header("Location: index.php");
+    exit();
+}
 ?>
 <!doctype html>
 <html lang="nl">
