@@ -243,7 +243,7 @@ $session = $stmt->fetch(PDO::FETCH_ASSOC);
             onclick="resetGame(); document.getElementById('celebrate').classList.remove('show')">↺ Speel opnieuw</button>
     </div>
 
-    <script src="zinne.js"></script>
+    <script src="zinnen.js"></script>
 </body>
 
 </html>

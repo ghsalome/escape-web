@@ -43,7 +43,7 @@ $query = $pdo->query("SELECT t.*, s.duration_sec, ROW_NUMBER() OVER (ORDER BY IS
                     name="team_name"
                     placeholder="Team name..."
                     required
-                    class="bg-[#0f1117] border border-slate-700 rounded-lg px-4 py-3 outline-none focus:border-[#2BE295]">
+                    class="col-span-2 bg-[#0f1117] border border-slate-700 rounded-lg px-4 py-3 outline-none focus:border-[#2BE295]">
 
                 <input
                     type="text"
